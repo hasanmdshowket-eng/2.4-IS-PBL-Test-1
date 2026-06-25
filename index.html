@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 3: Project-Based Learning - Grade 8 Exam</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap');
+        
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #f3f4f6;
+            color: #111827;
+        }
+        
+        .academic-red { background-color: #8b0000; }
+        .academic-red-text { color: #8b0000; }
+        .academic-red-border { border-color: #8b0000; }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .btn-primary {
+            background-color: #8b0000;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+        .btn-primary:hover { background-color: #660000; transform: translateY(-1px); }
+        .btn-primary:disabled { background-color: #9ca3af; cursor: not-allowed; transform: none; }
+
+        .option-label {
+            display: block;
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+        }
+        .option-label:hover { border-color: #8b0000; background: #fef2f2; }
+        .option-input:checked + .option-label {
+            border-color: #8b0000;
+            background: #fef2f2;
+            font-weight: bold;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #8b0000; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #550000; }
+
+        .section-header {
+            border-left: 4px solid #8b0000;
+            padding-left: 1rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            background: #f9fafb;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="academic-red text-white p-4 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold tracking-wider">THAI BILINGUAL EDUCATION PROGRAM</h1>
+                <p class="text-sm opacity-90">Science Component: Chapter 3 (PBL) Assessment</p>
+            </div>
+            <div id="timer-display" class="hidden flex items-center bg-white text-red-900 px-4 py-2 rounded-lg font-bold text-xl border-2 border-red-900 shadow-inner">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span id="time-left">40:00</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-5xl mx-auto w-full p-4 md:p-6 lg:p-8">
+        
+        <div id="intro-screen" class="glass-panel rounded-xl p-8 md:p-12 text-center mt-10">
+            <div class="mb-8 p-6 bg-red-50 rounded-lg border-2 border-red-900/20 text-center flex flex-col items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-red-800 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.754 18 18.168 18.477 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <h3 class="text-2xl font-bold text-red-900 tracking-wide uppercase">Chapter 3: Project-Based Learning</h3>
+                <p class="text-sm text-red-700 italic">Independent Study & Scientific Research Framework</p>
+            </div>
+            
+            <h2 class="text-3xl font-bold academic-red-text mb-4">Grade 8 Scientific Research Exam</h2>
+            <p class="text-lg text-gray-700 mb-6">Based on the KET/PET Cambridge Framework & Bloom's Taxonomy</p>
+            
+            <div class="bg-gray-50 border border-gray-200 rounded-lg p-6 text-left mb-8">
+                <h3 class="font-bold text-xl mb-3">Exam Instructions (คำแนะนำการสอบ):</h3>
+                <ul class="list-disc pl-6 space-y-2 text-gray-700">
+                    <li>This exam consists of <strong>45 multiple-choice questions</strong> based exclusively on Chapter 3: Project-Based Learning [cite: uploaded:IS Handbook.pdf].</li>
+                    <li>You have exactly <strong>40 minutes</strong> to complete the exam.</li>
+                    <li>The exam features diagrams, graphs, and comparative smart tables to aid your analytical inquiry [cite: uploaded:IS Handbook.pdf].</li>
+                    <li>Read each scenario and question carefully. Choose the single best answer.</li>
+                    <li>Upon completion, an automated Word Document grading report will be downloaded instantly.</li>
+                </ul>
+            </div>
+
+            <button onclick="startExam()" class="btn-primary text-xl px-12 py-4 rounded-full shadow-lg hover:shadow-xl w-full md:w-auto">
+                Begin Examination (เริ่มทำข้อสอบ)
+            </button>
+        </div>
+
+        <div id="exam-screen" class="hidden">
+            <div class="glass-panel rounded-xl p-6 md:p-10 mb-8">
+                <form id="exam-form"></form>
+                
+                <div class="mt-10 flex justify-end border-t border-gray-200 pt-6">
+                    <button type="button" onclick="submitExam()" id="submit-btn" class="btn-primary text-lg">
+                        Submit Examination & Generate Report
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="results-screen" class="hidden glass-panel rounded-xl p-8 md:p-12 text-center mt-10">
+            <h2 class="text-4xl font-bold academic-red-text mb-4">Examination Complete</h2>
+            <div class="text-6xl font-bold text-gray-800 mb-2" id="final-score-display">0/45</div>
+            <p class="text-xl text-gray-600 mb-8" id="final-percentage-display">0%</p>
+            
+            <div class="bg-blue-50 border border-blue-200 text-blue-800 p-6 rounded-lg mb-8 text-left">
+                <h3 class="font-bold text-lg mb-2">Your Assessment Report</h3>
+                <p>Your personalized diagnostic report has been successfully generated and compiled. It highlights your strengths and weaknesses according to the K-S-A framework, Bloom's Taxonomy, and 21st-Century Skills.</p>
+                <p class="mt-4 text-sm font-bold">If your download did not start automatically, please click below to refresh the download.</p>
+            </div>
+            
+            <button onclick="location.reload()" class="btn-primary">Return to Start</button>
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-800 text-gray-300 text-center py-6 mt-auto">
+        <p class="text-sm">Thai Bilingual Education Program | Independent Study & Scientific Research Framework</p>
+    </footer>
+
+    <script>
+        const questions = [
+            // Section 1: Core Concepts & Vocabulary (Knowledge/Comprehension)
+            {
+                id: 1, section: "Section 1: Core Concepts (Knowledge)", 
+                text: "What does the acronym PBL stand for in the context of this handbook?",
+                options: ["Problem-Based Logic", "Project-Based Learning", "Process-Based Literature", "Practical Biology Lessons"],
+                correct: 1, skill: "Knowledge (Recall)", category: "Core Concept",
+                visual: `<div class="p-4 my-2 border border-dashed rounded bg-slate-50 text-xs italic text-center text-slate-500 font-sans">
+                            Reference term: Project-Based Learning (การเรียนรู้แบบโครงงาน) [cite: uploaded:IS Handbook.pdf]
+                         </div>`
+            },
+            {
+                id: 2, section: "Section 1: Core Concepts (Knowledge)", 
+                text: "According to the handbook, what is the main operational difference between IBL and PBL?",
+                options: ["IBL is for science, PBL is for arts.", "IBL provides the intellectual engine (thinking), while PBL provides the organizational vehicle (structure).", "IBL requires teamwork, while PBL is always done individually.", "There is no difference; they are the same concept."],
+                correct: 1, skill: "Comprehension", category: "Core Concept",
+                visual: `<div class="my-4 p-4 bg-gray-50 border border-gray-200 rounded-lg flex flex-col items-center">
+                            <span class="text-xs font-bold text-gray-500 uppercase mb-2">Figure 3-1: Metaphor of Scientific Inquiry</span>
+                            <div class="flex gap-4 items-center justify-center font-sans text-xs">
+                                <div class="px-3 py-2 bg-red-800 text-white rounded font-bold">IBL: The Intellectual Engine</div>
+                                <span class="text-lg font-bold text-red-800">+</span>
+                                <div class="px-3 py-2 bg-gray-800 text-white rounded font-bold">PBL: The Organizational Vehicle</div>
+                            </div>
+                         </div>`
+            },
+            {
+                id: 3, section: "Section 1: Core Concepts (Knowledge)", 
+                text: "Which of the following best describes instruction that presents content in 'isolated fragments'?",
+                options: ["Project-Based Learning", "Constructivist Learning", "Traditional instruction", "Inquiry-Based Learning"],
+                correct: 2, skill: "Comprehension", category: "Comparison",
+                visual: `<div class="my-4 p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                            <table class="w-full text-left font-sans text-xs border-collapse">
+                                <thead>
+                                    <tr class="bg-gray-200">
+                                        <th class="p-2 border border-gray-300">Learning Method</th>
+                                        <th class="p-2 border border-gray-300">Characteristics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="p-2 border border-gray-300 font-bold">Traditional Instruction</td>
+                                        <td class="p-2 border border-gray-300 text-red-800">Isolated fragments of content [cite: uploaded:IS Handbook.pdf]</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 border border-gray-300 font-bold">Project-Based Learning (PBL)</td>
+                                        <td class="p-2 border border-gray-300">Tangible cohesive products and community contexts [cite: uploaded:IS Handbook.pdf]</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                         </div>`
+            },
+            {
+                id: 4, section: "Section 1: Core Concepts (Knowledge)", 
+                text: "In the handbook's metaphor, what happens if you have 'structure without thinking'?",
+                options: ["The project is highly successful.", "The project stalls.", "The project is empty.", "The project becomes a simple class assignment."],
+                correct: 2, skill: "Recall", category: "Metaphor"
+            },
+            {
+                id: 5, section: "Section 1: Core Concepts (Knowledge)", 
+                text: "What happens if you have 'thinking without structure'?",
+                options: ["It results in an empty project.", "It stalls.", "It creates a public product.", "It becomes a simple class project."],
+                correct: 1, skill: "Recall", category: "Metaphor"
+            },
+            {
+                id: 6, section: "Section 1: Core Concepts (Knowledge)", 
+                text: "How does a simple class 'project' differ from true Project-Based Learning?",
+                options: ["A simple project ends in a public product.", "A simple project is sustained, collaborative, and answers an authentic question.", "A simple project is often short, individual, and has no real audience.", "A simple project requires multiple rounds of analysis."],
+                correct: 2, skill: "Analysis", category: "Comparison"
+            },
+            {
+                id: 7, section: "Section 1: Core Concepts (Knowledge)", 
+                text: "Which organization originally outlined the seven essential design elements of PBL?",
+                options: ["The Thai Ministry of Education", "The Buck Institute for Education (PBLWorks)", "Cambridge English Assessment", "Springer Nature"],
+                correct: 1, skill: "Recall", category: "Origin"
+            },
+            {
+                id: 8, section: "Section 1: Core Concepts (Knowledge)", 
+                text: "PBL integrates knowledge and skills across subjects through the creation of what?",
+                options: ["A multiple-choice exam", "Isolated fragments", "A tangible product or performance", "A simple class homework assignment"],
+                correct: 2, skill: "Comprehension", category: "Core Concept"
+            },
+
+            // Section 2: The 7 Essential Elements - Definitions
+            {
+                id: 9, section: "Section 2: The 7 Essential Elements (Understanding)", 
+                text: "Which PBL element is defined as 'an authentic, meaningful driving question that drives the project'?",
+                options: ["Student Voice", "Challenging Problem (ปัญหาท้าทาย)", "Reflection", "Public Product"],
+                correct: 1, skill: "Recall", category: "7 Elements",
+                visual: `<div class="my-4 p-4 bg-slate-50 border border-slate-200 rounded-lg flex flex-col items-center">
+                            <span class="text-xs font-bold text-gray-500 uppercase mb-2 text-center">Table 3-1: Seven Essential Elements excerpt [cite: uploaded:IS Handbook.pdf]</span>
+                            <div class="grid grid-cols-2 gap-2 text-xs font-sans w-full max-w-md">
+                                <div class="bg-red-800 text-white p-2 rounded text-center">Element</div>
+                                <div class="bg-gray-800 text-white p-2 rounded text-center">Application to IS</div>
+                                <div class="bg-white p-2 border border-gray-300 font-bold">Challenging Problem</div>
+                                <div class="bg-white p-2 border border-gray-300">Driving Question drives the project [cite: uploaded:IS Handbook.pdf]</div>
+                            </div>
+                         </div>`
+            },
+            {
+                id: 10, section: "Section 2: The 7 Essential Elements (Understanding)", 
+                text: "What does 'Sustained Inquiry' (สืบเสาะต่อเนื่อง) involve in a PBL project?",
+                options: ["A quick Google search", "Extended investigation over time with multiple rounds of research", "Choosing the presentation style", "Presenting to an audience"],
+                correct: 1, skill: "Comprehension", category: "7 Elements"
+            },
+            {
+                id: 11, section: "Section 2: The 7 Essential Elements (Understanding)", 
+                text: "The 'Authenticity' (ความแท้จริง) element requires the project to connect to:",
+                options: ["Textbook examples only", "Genuine community issues and real-world contexts", "Historical events in other countries", "The teacher's personal interests"],
+                correct: 1, skill: "Comprehension", category: "7 Elements"
+            },
+            {
+                id: 12, section: "Section 2: The 7 Essential Elements (Understanding)", 
+                text: "Which element gives students choice in how they learn, select methods, and present?",
+                options: ["Critique & Revision", "Sustained Inquiry", "Student Voice (เสียงนักเรียน)", "Public Product"],
+                correct: 2, skill: "Recall", category: "7 Elements"
+            },
+            {
+                id: 13, section: "Section 2: The 7 Essential Elements (Understanding)", 
+                text: "Keeping a journal about the learning process and personal growth is an example of:",
+                options: ["Reflection (การสะท้อนคิด)", "Public Product", "Authenticity", "Challenging Problem"],
+                correct: 0, skill: "Application", category: "7 Elements"
+            },
+            {
+                id: 14, section: "Section 2: The 7 Essential Elements (Understanding)", 
+                text: "Peer review of drafts and presentations falls under which PBL element?",
+                options: ["Sustained Inquiry", "Critique & Revision (วิจารณ์และปรับปรุง)", "Student Voice", "Authenticity"],
+                correct: 1, skill: "Comprehension", category: "7 Elements"
+            },
+            {
+                id: 15, section: "Section 2: The 7 Essential Elements (Understanding)", 
+                text: "A symposium, poster session, or publication is an example of which element?",
+                options: ["Challenging Problem", "Critique & Revision", "Public Product (ผลงานสาธารณะ)", "Reflection"],
+                correct: 2, skill: "Application", category: "7 Elements"
+            },
+            {
+                id: 16, section: "Section 2: The 7 Essential Elements (Understanding)", 
+                text: "Why is 'Sustained Inquiry' different from standard classroom research?",
+                options: ["It requires the teacher to do the research.", "It happens very quickly in one lesson.", "It requires multiple, continuous rounds of research and analysis over time.", "It does not require any reading."],
+                correct: 2, skill: "Analysis", category: "7 Elements"
+            },
+            {
+                id: 17, section: "Section 2: The 7 Essential Elements (Understanding)", 
+                text: "Metacognition (thinking about how you think and learn) is most closely linked to which element?",
+                options: ["Public Product", "Reflection (การสะท้อนคิด)", "Challenging Problem", "Critique & Revision"],
+                correct: 1, skill: "Comprehension", category: "7 Elements"
+            },
+            {
+                id: 18, section: "Section 2: The 7 Essential Elements (Understanding)", 
+                text: "Which combination best represents the 'Feedback and improvement cycles' of PBL?",
+                options: ["Authenticity & Student Voice", "Critique & Revision", "Reflection & Sustained Inquiry", "Challenging Problem & Public Product"],
+                correct: 1, skill: "Comprehension", category: "7 Elements"
+            },
+
+            // Section 3: Scenario Application (21st Century Skills & K-S-A)
+            {
+                id: 19, section: "Section 3: Scenario Application (Apply & Analyze)", 
+                text: "A group of Grade 8 students is testing water quality in their local canal because community members reported a bad smell. Which PBL element does this primarily represent?",
+                options: ["Authenticity (ความแท้จริง)", "Student Voice (เสียงนักเรียน)", "Public Product (ผลงานสาธารณะ)", "Critique & Revision (วิจารณ์และปรับปรุง)"],
+                correct: 0, skill: "Application", category: "Scenarios",
+                visual: `<div class="my-4 p-4 bg-gray-50 border border-gray-200 rounded-lg flex flex-col items-center">
+                            <span class="text-xs font-bold text-gray-500 uppercase mb-2">Figure 3-2: Dissolved Oxygen (mg/L) vs. Canal Distance (m)</span>
+                            <svg width="300" height="120" class="max-w-full" viewBox="0 0 300 120">
+                                <rect width="300" height="120" fill="#f8fafc" />
+                                <line x1="30" y1="100" x2="280" y2="100" stroke="#475569" stroke-width="2" />
+                                <line x1="30" y1="20" x2="30" y2="100" stroke="#475569" stroke-width="2" />
+                                <path d="M 30 90 L 90 70 L 150 40 L 210 55 L 280 20" fill="none" stroke="#8b0000" stroke-width="3" />
+                                <circle cx="30" cy="90" r="4" fill="#8b0000" />
+                                <circle cx="90" cy="70" r="4" fill="#8b0000" />
+                                <circle cx="150" cy="40" r="4" fill="#8b0000" />
+                                <circle cx="210" cy="55" r="4" fill="#8b0000" />
+                                <circle cx="280" cy="20" r="4" fill="#8b0000" />
+                                <text x="150" y="115" font-family="sans-serif" font-size="8" text-anchor="middle">Distance from local chemical outlet (meters)</text>
+                                <text x="10" y="60" font-family="sans-serif" font-size="8" text-anchor="middle" transform="rotate(-90 10 60)">DO Level (mg/L)</text>
+                            </svg>
+                         </div>`
+            },
+            {
+                id: 20, section: "Section 3: Scenario Application (Apply & Analyze)", 
+                text: "Instead of writing a standard essay, a group chooses to create an interactive digital infographic to explain their findings. They are exercising:",
+                options: ["Reflection", "Challenging Problem", "Student Voice (เสียงนักเรียน)", "Sustained Inquiry"],
+                correct: 2, skill: "Application", category: "Scenarios"
+            },
+            {
+                id: 21, section: "Section 3: Scenario Application (Apply & Analyze)", 
+                text: "After presenting their first draft to the class, Team Alpha takes notes on their classmates' feedback and redesigns their data charts to be clearer. This demonstrates:",
+                options: ["Public Product", "Critique & Revision (วิจารณ์และปรับปรุง)", "Authenticity", "Challenging Problem"],
+                correct: 1, skill: "Application", category: "Scenarios"
+            },
+            {
+                id: 22, section: "Section 3: Scenario Application (Apply & Analyze)", 
+                text: "At the end of the semester, students set up booths in the school gym to explain their science projects to parents and younger students. This event is the:",
+                options: ["Reflection phase", "Plan & Investigate phase", "Public Product (ผลงานสาธารณะ)", "Sustained Inquiry phase"],
+                correct: 2, skill: "Application", category: "Scenarios"
+            },
+            {
+                id: 23, section: "Section 3: Scenario Application (Apply & Analyze)", 
+                text: "A student writes in her journal: 'At first, I didn't understand how to read the thermometer, but after asking my partner, I realized I was holding it wrong. I need to be more careful next time.' This is an example of:",
+                options: ["Authenticity", "Student Voice", "Reflection (การสะท้อนคิด)", "Public Product"],
+                correct: 2, skill: "Application", category: "Scenarios"
+            },
+            {
+                id: 24, section: "Section 3: Scenario Application (Apply & Analyze)", 
+                text: "Why is presenting to a 'real audience' (Public Product) superior to just handing a paper to the teacher?",
+                options: ["It requires less effort.", "It makes students finish faster.", "It raises the stakes and forces students to communicate complex ideas clearly.", "It ensures everyone gets an A grade."],
+                correct: 2, skill: "Evaluation", category: "21st Century Skills"
+            },
+            {
+                id: 25, section: "Section 3: Scenario Application (Apply & Analyze)", 
+                text: "Which 21st-century skill is most heavily utilized during the 'Critique & Revision' stage?",
+                options: ["Rote memorization", "Passive listening", "Collaborative problem solving and constructive communication", "Independent isolation"],
+                correct: 2, skill: "Analysis", category: "21st Century Skills"
+            },
+            {
+                id: 26, section: "Section 3: Scenario Application (Apply & Analyze)", 
+                text: "A project requires students to measure plant growth daily for 4 weeks, adjusting water levels based on weekly data. This is an example of:",
+                options: ["Sustained Inquiry (สืบเสาะต่อเนื่อง)", "A simple class project", "Student Voice", "Public Product"],
+                correct: 0, skill: "Application", category: "Scenarios",
+                visual: `<div class="my-4 p-4 bg-gray-50 border border-gray-200 rounded-lg flex flex-col items-center">
+                            <span class="text-xs font-bold text-gray-500 uppercase mb-2">Figure 9-2: Seedling Height over 7 Days (cm) [cite: uploaded:IS Handbook.pdf]</span>
+                            <svg width="300" height="120" class="max-w-full" viewBox="0 0 300 120">
+                                <rect width="300" height="120" fill="#f8fafc" />
+                                <line x1="30" y1="100" x2="280" y2="100" stroke="#475569" stroke-width="2" />
+                                <line x1="30" y1="20" x2="30" y2="100" stroke="#475569" stroke-width="2" />
+                                <path d="M 30 95 L 71 85 L 112 70 L 153 55 L 194 40 L 235 30 L 280 15" fill="none" stroke="#059669" stroke-width="3" />
+                                <circle cx="30" cy="95" r="4" fill="#059669" />
+                                <circle cx="71" cy="85" r="4" fill="#059669" />
+                                <circle cx="112" cy="70" r="4" fill="#059669" />
+                                <circle cx="153" cy="55" r="4" fill="#059669" />
+                                <circle cx="194" cy="40" r="4" fill="#059669" />
+                                <circle cx="235" cy="30" r="4" fill="#059669" />
+                                <circle cx="280" cy="15" r="4" fill="#059669" />
+                                <text x="150" y="115" font-family="sans-serif" font-size="8" text-anchor="middle">Days (1 - 7)</text>
+                                <text x="15" y="60" font-family="sans-serif" font-size="8" text-anchor="middle" transform="rotate(-90 15 60)">Height (cm)</text>
+                            </svg>
+                         </div>`
+            },
+            {
+                id: 27, section: "Section 3: Scenario Application (Apply & Analyze)", 
+                text: "If a project lacks 'Authenticity', what is the likely result?",
+                options: ["It becomes too difficult to complete.", "Students may feel the work is meaningless and just for a grade.", "The teacher will not be able to grade it.", "The project will have too many public products."],
+                correct: 1, skill: "Evaluation", category: "K-S-A (Attitude)"
+            },
+            {
+                id: 28, section: "Section 3: Scenario Application (Apply & Analyze)", 
+                text: "Which of these scenarios describes a simple project rather than PBL?",
+                options: ["Designing a community recycling program over two months.", "Building a solar oven to test heat retention for a science fair.", "Creating a poster summarizing a textbook chapter alone over the weekend.", "Surveying 100 students to solve cafeteria food waste."],
+                correct: 2, skill: "Analysis", category: "Comparison"
+            },
+
+            // Section 4: Project Design & Flow
+            {
+                id: 29, section: "Section 4: Designing the Project (Analysis)", 
+                text: "According to Figure 3-1 in Chapter 3, what is the first step in the flow of a PBL project?",
+                options: ["Build the Product", "Driving Question", "Go Public", "Plan & Investigate"],
+                correct: 1, skill: "Recall", category: "Project Flow",
+                visual: `<div class="my-4 p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                            <span class="text-xs font-bold text-gray-500 uppercase block text-center mb-2">Figure 3-3: The PBL Project Flow [cite: uploaded:IS Handbook.pdf]</span>
+                            <div class="flex flex-wrap justify-between items-center text-xs font-sans gap-2">
+                                <div class="px-2 py-1 bg-red-950 text-white rounded font-bold">1. Driving Question (Spark) [cite: uploaded:IS Handbook.pdf]</div>
+                                <span class="text-slate-400">➔</span>
+                                <div class="px-2 py-1 bg-red-800 text-white rounded font-bold">2. Plan & Investigate (Methods/Data) [cite: uploaded:IS Handbook.pdf]</div>
+                                <span class="text-slate-400">➔</span>
+                                <div class="px-2 py-1 bg-red-600 text-white rounded font-bold">3. Build the Product [cite: uploaded:IS Handbook.pdf]</div>
+                                <span class="text-slate-400">➔</span>
+                                <div class="px-2 py-1 bg-slate-500 text-white rounded font-bold">4. Go Public [cite: uploaded:IS Handbook.pdf]</div>
+                            </div>
+                         </div>`
+            },
+            {
+                id: 30, section: "Section 4: Designing the Project (Analysis)", 
+                text: "What follows 'Plan & Investigate' in the PBL flow?",
+                options: ["The Driving Question", "Go Public", "Build the Product", "Reflection"],
+                correct: 2, skill: "Recall", category: "Project Flow"
+            },
+            {
+                id: 31, section: "Section 4: Designing the Project (Analysis)", 
+                text: "Which phase requires students to gather methods and data?",
+                options: ["The Driving Question", "Plan & Investigate (วางแผน & สืบค้น)", "Build the Product", "Go Public"],
+                correct: 1, skill: "Comprehension", category: "Project Flow"
+            },
+            {
+                id: 32, section: "Section 4: Designing the Project (Analysis)", 
+                text: "The handbook states that effective project design balances structure with what?",
+                options: ["Strict rules", "Flexibility", "Textbook reading", "Examinations"],
+                correct: 1, skill: "Recall", category: "Project Design"
+            },
+            {
+                id: 33, section: "Section 4: Designing the Project (Analysis)", 
+                text: "Why is the design phase considered the most important part of your project?",
+                options: ["Because it is the only part graded.", "Because it takes the least amount of time.", "Because you develop objectives, identify methods, build a timeline, and plan the product.", "Because it requires no thinking."],
+                correct: 2, skill: "Comprehension", category: "Project Design"
+            },
+            {
+                id: 34, section: "Section 4: Designing the Project (Analysis)", 
+                text: "In the 4-step PBL flow, writing a final scientific report falls under which step?",
+                options: ["Driving Question", "Plan & Investigate", "Build the Product (สร้างผลงาน)", "Go Public"],
+                correct: 2, skill: "Application", category: "Project Flow"
+            },
+            {
+                id: 35, section: "Section 4: Designing the Project (Analysis)", 
+                text: "Delivering a presentation to a panel of teachers is the execution of which step?",
+                options: ["Driving Question", "Plan & Investigate", "Build the Product", "Go Public (เผยแพร่)"],
+                correct: 3, skill: "Application", category: "Project Flow"
+            },
+
+            // Section 5: The Driving Question Evaluation
+            {
+                id: 36, section: "Section 5: The Driving Question Evaluation (Evaluation)", 
+                text: "According to Chapter 3, what makes a strong driving question?",
+                options: ["It can be answered with a quick 'yes' or 'no'.", "It can be answered by a single web search.", "It is open, meaningful, and points clearly toward investigation.", "It already has a known answer in the textbook."],
+                correct: 2, skill: "Recall", category: "Driving Question",
+                visual: `<div class="my-4 p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                            <table class="w-full text-left font-sans text-xs border-collapse">
+                                <thead>
+                                    <tr class="bg-gray-200">
+                                        <th class="p-2 border border-gray-300">Weak Design</th>
+                                        <th class="p-2 border border-gray-300 text-red-900">Strong Design (FINER Framework)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="p-2 border border-gray-300">"What is a solar oven?"</td>
+                                        <td class="p-2 border border-gray-300 font-bold text-green-700">"How does angle variation impact solar oven heat retention?"</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                         </div>`
+            },
+            {
+                id: 37, section: "Section 5: The Driving Question Evaluation (Evaluation)", 
+                text: "Which of the following is a WEAK driving question because it is not open?",
+                options: ["How does light intensity affect plant growth?", "Do plants need water to survive?", "What are the most effective ways to reduce PM2.5 in our school?", "How do varying amounts of fertilizer impact the height of mung beans?"],
+                correct: 1, skill: "Evaluation", category: "Driving Question"
+            },
+            {
+                id: 38, section: "Section 5: The Driving Question Evaluation (Evaluation)", 
+                text: "Which of the following is a STRONG driving question?",
+                options: ["Is pollution bad for humans?", "What is the capital of Thailand?", "How does the pH level of local canal water affect the survival rate of aquatic snails?", "Who invented the lightbulb?"],
+                correct: 2, skill: "Evaluation", category: "Driving Question"
+            },
+            {
+                id: 39, section: "Section 5: The Driving Question Evaluation (Evaluation)", 
+                text: "Why is 'What is photosynthesis?' a poor driving question for a PBL project?",
+                options: ["It is too hard to answer.", "It can be answered with a single web search and doesn't require sustained inquiry.", "It involves too much teamwork.", "It is not related to science."],
+                correct: 1, skill: "Evaluation", category: "Driving Question"
+            },
+            {
+                id: 40, section: "Section 5: The Driving Question Evaluation (Evaluation)", 
+                text: "A good driving question should give every member of the team:",
+                options: ["The exact same task to do.", "An easy grade.", "Something to contribute to the investigation.", "A break from schoolwork."],
+                correct: 2, skill: "Analysis", category: "Collaboration"
+            },
+            {
+                id: 41, section: "Section 5: The Driving Question Evaluation (Evaluation)", 
+                text: "Read this question: 'Is solar energy renewable?' Why does this fail as a PBL driving question?",
+                options: ["It is not authentic.", "It is an open question.", "It is a closed 'yes/no' question that requires no experimental investigation.", "It cannot be researched."],
+                correct: 2, skill: "Evaluation", category: "Driving Question"
+            },
+            {
+                id: 42, section: "Section 5: The Driving Question Evaluation (Evaluation)", 
+                text: "How does a strong driving question affect student attitude (from the K-S-A framework)?",
+                options: ["It makes students bored.", "It makes the group want to find out the answer and sparks genuine curiosity.", "It makes students want to memorize textbooks.", "It discourages teamwork."],
+                correct: 1, skill: "Analysis", category: "K-S-A (Attitude)"
+            },
+            {
+                id: 43, section: "Section 5: The Driving Question Evaluation (Evaluation)", 
+                text: "If a group's driving question is 'How many planets are in the solar system?', what should the teacher advise them to do?",
+                options: ["Begin their experiment immediately.", "Design a public product like a poster of the 8 planets.", "Revise the question because it is a simple fact-retrieval question, not an investigation.", "Submit their final report."],
+                correct: 2, skill: "Evaluation", category: "Driving Question"
+            },
+            {
+                id: 44, section: "Section 5: The Driving Question Evaluation (Evaluation)", 
+                text: "Which phrase best describes the role of the Driving Question in the PBL workflow?",
+                options: ["The Final Output", "The Operational Vehicle", "The Spark (คำถามขับเคลื่อน)", "The Metacognitive Reflection"],
+                correct: 2, skill: "Comprehension", category: "Project Flow"
+            },
+            {
+                id: 45, section: "Section 5: The Driving Question Evaluation (Evaluation)", 
+                text: "In the context of 21st-century skills, formulating a strong driving question primarily exercises:",
+                options: ["Basic literacy", "Critical thinking and problem identification", "Physical endurance", "Digital formatting skills"],
+                correct: 1, skill: "Analysis", category: "21st Century Skills"
+            }
+        ];
+
+        let timerInterval;
+        let timeLeft = 40 * 60; // 40 minutes in seconds
+        let answers = new Array(45).fill(null);
+
+        function startExam() {
+            document.getElementById('intro-screen').classList.add('hidden');
+            document.getElementById('exam-screen').classList.remove('hidden');
+            document.getElementById('timer-display').classList.remove('hidden');
+            
+            renderQuestions();
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+            const s = (timeLeft % 60).toString().padStart(2, '0');
+            const display = document.getElementById('time-left');
+            display.textContent = `${m}:${s}`;
+            
+            if (timeLeft < 300) { // Less than 5 minutes
+                display.parentElement.classList.remove('text-red-900', 'border-red-900');
+                display.parentElement.classList.add('text-red-600', 'border-red-600', 'bg-red-50');
+            }
+        }
+
+        function renderQuestions() {
+            const form = document.getElementById('exam-form');
+            let currentSection = "";
+            let html = "";
+
+            questions.forEach((q, index) => {
+                if (q.section !== currentSection) {
+                    currentSection = q.section;
+                    html += `<div class="section-header">
+                                <h3 class="text-xl font-bold academic-red-text">${currentSection}</h3>
+                             </div>`;
+                }
+
+                html += `
+                <div class="mb-8 p-6 bg-white rounded-lg shadow-sm border border-gray-100" id="q-container-${index}">
+                    <p class="font-bold text-lg mb-4 text-gray-800"><span class="academic-red-text font-black mr-2">${index + 1}.</span> ${q.text}</p>
+                    ${q.visual ? q.visual : ''}
+                    <div class="space-y-2 pl-6 mt-3">
+                `;
+
+                q.options.forEach((opt, optIndex) => {
+                    html += `
+                        <div class="relative">
+                            <input type="radio" name="q${index}" id="q${index}_opt${optIndex}" value="${optIndex}" class="peer sr-only option-input" onchange="recordAnswer(${index}, ${optIndex})">
+                            <label for="q${index}_opt${optIndex}" class="option-label text-gray-700">
+                                <span class="inline-block w-6 font-bold text-gray-400 mr-2">${String.fromCharCode(65 + optIndex)}.</span> ${opt}
+                            </label>
+                        </div>
+                    `;
+                });
+
+                html += `</div></div>`;
+            });
+
+            form.innerHTML = html;
+        }
+
+        function recordAnswer(qIndex, optIndex) {
+            answers[qIndex] = optIndex;
+        }
+
+        function submitExam() {
+            clearInterval(timerInterval);
+            document.getElementById('timer-display').classList.add('hidden');
+            
+            document.getElementById('exam-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+
+            gradeExam();
+        }
+
+        function gradeExam() {
+            let score = 0;
+            let sectionScores = {};
+            let sectionTotals = {};
+
+            questions.forEach((q, i) => {
+                if (!sectionTotals[q.section]) {
+                    sectionTotals[q.section] = 0;
+                    sectionScores[q.section] = 0;
+                }
+                sectionTotals[q.section]++;
+
+                if (answers[i] === q.correct) {
+                    score++;
+                    sectionScores[q.section]++;
+                }
+            });
+
+            document.getElementById('final-score-display').textContent = `${score}/45`;
+            const percentage = Math.round((score / 45) * 100);
+            document.getElementById('final-percentage-display').textContent = `${percentage}%`;
+
+            generateWordReport(score, percentage, sectionScores, sectionTotals);
+        }
+
+        function generateWordReport(score, percentage, sectionScores, sectionTotals) {
+            let dateStr = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+            
+            let htmlContent = `
+            <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+            <head>
+                <meta charset="utf-8">
+                <title>Grade 8 PBL Assessment Report</title>
+                <style>
+                    body { font-family: 'Times New Roman', serif; line-height: 1.6; color: #333; }
+                    h1 { color: #8b0000; text-align: center; border-bottom: 2px solid #8b0000; padding-bottom: 10px; }
+                    h2 { color: #8b0000; margin-top: 20px; }
+                    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                    th { background-color: #f2f2f2; color: #8b0000; }
+                    .highlight-good { color: green; font-weight: bold; }
+                    .highlight-bad { color: red; font-weight: bold; }
+                </style>
+            </head>
+            <body>
+                <h1>Grade 8 Scientific Research (PBL) Assessment Report</h1>
+                <p><strong>Date:</strong> ${dateStr}</p>
+                <p><strong>Frameworks Evaluated:</strong> KET/PET Format, Bloom's Taxonomy, K-S-A, 21st Century Skills</p>
+                
+                <h2>1. Overall Performance</h2>
+                <p>Total Score: <strong>${score} / 45</strong> (${percentage}%)</p>
+                
+                <h2>2. Section Breakdown</h2>
+                <table>
+                    <tr>
+                        <th>Exam Section</th>
+                        <th>Score</th>
+                        <th>Percentage</th>
+                        <th>Status</th>
+                    </tr>`;
+
+            let strengths = [];
+            let weaknesses = [];
+
+            for (const section in sectionTotals) {
+                const secScore = sectionScores[section];
+                const secTotal = sectionTotals[section];
+                const secPerc = Math.round((secScore / secTotal) * 100);
+                
+                let status = "Average";
+                if (secPerc >= 75) { 
+                    status = "<span class='highlight-good'>Strength</span>"; 
+                    strengths.push(section);
+                } else if (secPerc < 50) { 
+                    status = "<span class='highlight-bad'>Area for Improvement</span>"; 
+                    weaknesses.push(section);
+                }
+
+                htmlContent += `
+                    <tr>
+                        <td>${section}</td>
+                        <td>${secScore} / ${secTotal}</td>
+                        <td>${secPerc}%</td>
+                        <td>${status}</td>
+                    </tr>`;
+            }
+
+            htmlContent += `</table>
+                
+                <h2>3. Analytical Breakdown (K-S-A & Bloom's Taxonomy)</h2>
+                <h3>Identified Strengths:</h3>
+                <ul>`;
+            
+            if (strengths.length === 0) htmlContent += `<li>Keep practicing to establish clear areas of mastery.</li>`;
+            strengths.forEach(s => {
+                htmlContent += `<li><strong>${s}</strong>: Excellent comprehension and application of these concepts. You demonstrate high-level 21st Century Skills in this domain.</li>`;
+            });
+
+            htmlContent += `</ul>
+                <h3>Areas for Improvement:</h3>
+                <ul>`;
+            
+            if (weaknesses.length === 0) htmlContent += `<li>Excellent overall comprehension! No major weaknesses detected.</li>`;
+            weaknesses.forEach(w => {
+                htmlContent += `<li><strong>${w}</strong>: Review this section in the IS Handbook. Focus on applying the theory to real-world collaborative scenarios.</li>`;
+            });
+
+            htmlContent += `</ul>
+                
+                <h2>4. Teacher Recommendations</h2>
+                <p>Based on the 5E + PBL framework, ensure you integrate your knowledge into your actual group project [cite: uploaded:IS Handbook.pdf]. Focus on structuring your <em>Sustained Inquiry</em> and refining your <em>Driving Question</em> to ensure it is open, empirical, and authentic [cite: uploaded:IS Handbook.pdf].</p>
+                <br><br>
+                <p><em>Generated Automatically by the Thai Bilingual Education Assessment System.</em></p>
+            </body>
+            </html>`;
+
+            const blob = new Blob(['\ufeff', htmlContent], {
+                type: 'application/msword'
+            });
+            const url = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(htmlContent);
+            const downloadLink = document.createElement("a");
+            document.body.appendChild(downloadLink);
+            downloadLink.href = url;
+            downloadLink.download = 'Grade8_PBL_Exam_Report.doc';
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+        }
+    </script>
+</body>
+</html>
